@@ -16,6 +16,7 @@ limitations under the Licence. */
 import { defaultLimitations } from '../models/Limitations';
 import { netexifyPlaceEquipment } from '../models/stopPlaceUtils'
 import PARKING_TYPE from "../models/parkingType";
+import { mapOpeningHoursToVariables } from "./openingHoursHelpers";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 
@@ -471,7 +472,7 @@ helpers.mapPointOfInterestToVariables = (poi, parentRef) => {
     }
 
     if(source.pointOfInterestOpeningHours) {
-      pointOfInterest.pointOfInterestOpeningHours = source.pointOfInterestOpeningHours;
+      pointOfInterest.pointOfInterestOpeningHours = mapOpeningHoursToVariables(source.pointOfInterestOpeningHours);
     }
 
     if (source.classifications) {
