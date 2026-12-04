@@ -13,6 +13,7 @@ import {makeStyles} from "@material-ui/core/styles";
 import TextField from "material-ui/TextField";
 import TimePicker from "material-ui/TimePicker";
 import days from "../../models/days";
+import {mapOpeningHoursToClient} from "../../modelUtils/openingHoursHelpers";
 
 
 
@@ -63,51 +64,24 @@ const PointOfInterestScheduleField = (props) => {
 
     const classes = useStyles();
 
-    const [dayStates, setDayStates] = useState({});
+    const toDayStates = (openingHours) =>
+        Object.keys(openingHours).reduce((states, day) => {
+            if (openingHours[day] && openingHours[day].facility) {
+                states[day] = openingHours[day].facility;
+            }
+            return states;
+        }, {});
 
-    const mapOpeningHours = (initialOpeningHours) => {
-        const mappedOpeningHours = {};
+    const initialOpeningHours = mapOpeningHoursToClient(pointOfInterest.pointOfInterestOpeningHours);
 
-        if (initialOpeningHours && initialOpeningHours.dayType) {
-            initialOpeningHours.dayType.forEach((dayType) => {
-                const { dayOfWeek, timeBand } = dayType;
+    const [pointOfInterestOpeningHours, setPointOfInterestOpeningHours] = useState(initialOpeningHours);
 
-                if (Array.isArray(timeBand) && timeBand.length === 1) {
-                    const timeBandDay = timeBand[0];
-                    const startTime = new Date(timeBandDay.startTime);
-                    const endTime = new Date(timeBandDay.endTime);
-
-                    mappedOpeningHours[dayOfWeek] = {
-                        facility: "Journée",
-                        startTime,
-                        endTime,
-                    };
-                } else if (Array.isArray(timeBand) && timeBand.length === 2) {
-                    const timeBandAm = timeBand[0];
-                    const startTimeAm = new Date(timeBandAm.startTime);
-                    const endTimeAm = new Date(timeBandAm.endTime);
-
-                    const timeBandPm = timeBand[1];
-                    const startTimePm = new Date(timeBandPm.startTime);
-                    const endTimePm = new Date(timeBandPm.endTime);
-                    mappedOpeningHours[dayOfWeek] = {
-                        facility: "Demi journée",
-                        startTimeAm,
-                        endTimeAm,
-                        startTimePm,
-                        endTimePm,
-                    };
-                }
-            });
-        }
-        return mappedOpeningHours;
-    };
-
-    const [pointOfInterestOpeningHours, setPointOfInterestOpeningHours] = useState(mapOpeningHours(pointOfInterest.pointOfInterestOpeningHours));
+    const [dayStates, setDayStates] = useState(toDayStates(initialOpeningHours));
 
     useEffect(() => {
-        const mappedOpeningHours = mapOpeningHours(pointOfInterest.pointOfInterestOpeningHours);
+        const mappedOpeningHours = mapOpeningHoursToClient(pointOfInterest.pointOfInterestOpeningHours);
         setPointOfInterestOpeningHours(mappedOpeningHours);
+        setDayStates(toDayStates(mappedOpeningHours));
     }, [pointOfInterest.id]);
 
 
@@ -168,7 +142,7 @@ const PointOfInterestScheduleField = (props) => {
 
     const handleScheduleChange = (day, facility, type, value) => {
         const selectedTime = new Date();
-        selectedTime.setHours(value.getHours(), value.getMinutes(), value.getSeconds());
+        selectedTime.setHours(value.getHours(), value.getMinutes(), 0, 0);
         let updatedPointOfInterestOpeningHours = {
             ...pointOfInterestOpeningHours,
             [day]: {
@@ -233,7 +207,7 @@ const PointOfInterestScheduleField = (props) => {
                         hintText="Heure de début"
                     />
                     <TimePicker
-                        value={pointOfInterestOpeningHours[day.value] && pointOfInterestOpeningHours[day.value].startTime ? pointOfInterestOpeningHours[day.value].endTime : ""}
+                        value={pointOfInterestOpeningHours[day.value] && pointOfInterestOpeningHours[day.value].endTime ? pointOfInterestOpeningHours[day.value].endTime : ""}
                         onChange={(event, value) => handleScheduleChange(day.value, pointOfInterestOpeningHours[day.value].facility, 'endTime', value)}
                         hintText="Heure de fin"
                     />
