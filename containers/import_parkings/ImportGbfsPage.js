@@ -4,7 +4,9 @@ import React, {Component} from 'react';
 import {injectIntl} from "react-intl";
 import {httpCall} from '../../utils/httpCall';
 import RaisedButton from "material-ui/RaisedButton";
-import {Grid, Input, Typography} from '@material-ui/core';
+import Grid from '@material-ui/core/Grid';
+import Input from '@material-ui/core/Input';
+import Typography from '@material-ui/core/Typography';
 import Box from '@material-ui/core/Box';
 
 
