@@ -24,7 +24,7 @@ import ConfirmDialog from '../Dialogs/ConfirmDialog';
 import { withApollo } from 'react-apollo';
 import { deleteParking } from '../../graphql/Tiamat/actions';
 import * as types from "../../actions/Types";
-import {FlatButton} from "material-ui";
+import FlatButton from 'material-ui/FlatButton';
 import TextField from 'material-ui/TextField';
 import ParkingItemPayAndRideExpandedFields from './ParkingItemPayAndRideExpandedFields';
 import ItemHeader from '../EditStopPage/ItemHeader';

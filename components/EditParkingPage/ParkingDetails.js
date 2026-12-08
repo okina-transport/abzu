@@ -42,7 +42,7 @@ import FormControlLabel from "@material-ui/core/FormControlLabel";
 import Checkbox from "@material-ui/core/Checkbox";
 import ParkingTypeOfParkingRefMenuItems from "./ParkingTypeOfParkingRefMenuItems";
 import ParkingCoveredMenuItems from "./ParkingCoveredMenuItems";
-import {Button} from "@material-ui/core";
+import Button from '@material-ui/core/Button';
 
 class ParkingDetails extends React.Component {
     constructor(props) {

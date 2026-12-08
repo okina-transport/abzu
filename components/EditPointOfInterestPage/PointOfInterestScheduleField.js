@@ -1,5 +1,7 @@
 import {Tab, Tabs} from "material-ui/Tabs";
-import {Chip, Grid, Paper} from "@material-ui/core";
+import Chip from '@material-ui/core/Chip';
+import Grid from '@material-ui/core/Grid';
+import Paper from '@material-ui/core/Paper';
 import InputLabel from "@material-ui/core/InputLabel";
 import Select from "@material-ui/core/Select";
 import Input from "@material-ui/core/Input";
