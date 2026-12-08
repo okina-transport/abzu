@@ -4,7 +4,7 @@ import React, {Component} from 'react';
 import {injectIntl} from "react-intl";
 import {httpCall} from '../utils/httpCall';
 import RaisedButton from "material-ui/RaisedButton";
-import {Input} from '@material-ui/core';
+import Input from '@material-ui/core/Input';
 import ReportFilterBox from "../components/ReportPage/ReportFilterBox";
 import {getIn} from "../utils";
 

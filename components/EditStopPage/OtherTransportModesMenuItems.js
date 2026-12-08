@@ -2,7 +2,7 @@ import React from 'react';
 import Checkbox from 'material-ui/Checkbox';
 import MenuItem from 'material-ui/MenuItem';
 import ModalityIconSvg from '../MainPage/ModalityIconSvg';
-import { Grid } from '@material-ui/core';
+import Grid from '@material-ui/core/Grid';
 import Menu from 'material-ui/Menu';
 import otherTransportModesTypes from '../../models/otherTransportModesTypes';
 

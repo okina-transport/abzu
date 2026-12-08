@@ -59,6 +59,7 @@ module.exports = {
         include: __dirname,
         loader: 'babel-loader',
         query: {
+          cacheDirectory: true,
           presets: ['es2015', 'stage-1', 'react'],
         },
       },

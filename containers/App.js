@@ -15,7 +15,7 @@ limitations under the Licence. */
 import React from 'react';
 import getMuiTheme from 'material-ui/styles/getMuiTheme';
 import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
-import { MuiThemeProvider as V0MuiThemeProvider} from 'material-ui';
+import V0MuiThemeProvider from 'material-ui/styles/MuiThemeProvider';
 import Header from '../components/Header';
 import { injectIntl } from 'react-intl';
 import { getTheme } from '../config/themeConfig';

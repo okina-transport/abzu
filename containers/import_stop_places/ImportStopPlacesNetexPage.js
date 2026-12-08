@@ -4,10 +4,13 @@ import React, {Component} from 'react';
 import {injectIntl} from "react-intl";
 import {httpCall} from '../../utils/httpCall';
 import RaisedButton from "material-ui/RaisedButton";
-import { Grid, Input, Typography } from '@material-ui/core';
+import Grid from '@material-ui/core/Grid';
+import Input from '@material-ui/core/Input';
+import Typography from '@material-ui/core/Typography';
 import {getIn} from "../../utils";
 import Box from '@material-ui/core/Box';
-import { CircularProgress, FontIcon } from 'material-ui';
+import CircularProgress from 'material-ui/CircularProgress';
+import FontIcon from 'material-ui/FontIcon';
 import ImportPOIStats from "../import_poi/ImportPOIStats";
 import ImportStopPlaceStats from "./ImportStopPlaceStats";
 
