@@ -190,6 +190,7 @@ class ParkingDetails extends React.Component {
         if (translations && translations.length) {
             return translations[0].name;
         }
+        return parkingTypeOfParkingRef;
     }
 
 

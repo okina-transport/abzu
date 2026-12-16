@@ -13,9 +13,13 @@ See the Licence for the specific language governing permissions and
 limitations under the Licence. */
 
 const parkingPaymentProcess = Object.freeze({
+  payAtBay: 'payAtBay',
   payAndDisplay: 'payAndDisplay',
+  payAtExitBoothManualCollection: 'payAtExitBoothManualCollection',
+  payAtMachineOnFootPriorToExit: 'payAtMachineOnFootPriorToExit',
   payByPrepaidToken: 'payByPrepaidToken',
-  payByMobileDevice: 'payByMobileDevice'
+  payByMobileDevice: 'payByMobileDevice',
+  other: 'other'
 });
 
 export const parkingPaymentProcesses = Object.values(parkingPaymentProcess);

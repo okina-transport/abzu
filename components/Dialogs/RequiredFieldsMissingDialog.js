@@ -4,6 +4,8 @@ import Dialog from 'material-ui/Dialog';
 import FlatButton from 'material-ui/FlatButton';
 import MdInfo from 'material-ui/svg-icons/action/info-outline';
 
+const importedIdFormatPlaceholders = { provider: '{provider}', localId: '{localId}' };
+
 class RequiredFieldsMissingDialog extends Component {
 
   render() {
@@ -20,8 +22,8 @@ class RequiredFieldsMissingDialog extends Component {
       setMissingFieldsNewStop: formatMessage({id: 'required_fields_missing_action_new'}),
       setMissingFields: formatMessage({id: 'required_fields_missing_action'}),
       payment: formatMessage({id: 'parking_payment_process'}),
-      keyValue: formatMessage({id: 'required_key_value_missing'}),
-      keyValueQuays: formatMessage({id: 'required_key_value_missing_quays'})
+      keyValue: formatMessage({id: 'required_key_value_missing'}, importedIdFormatPlaceholders),
+      keyValueQuays: formatMessage({id: 'required_key_value_missing_quays'}, importedIdFormatPlaceholders)
     };
 
 

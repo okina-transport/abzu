@@ -272,114 +272,165 @@ helpers.mapPathLinkToVariables = pathLinks => {
   });
 };
 
-helpers.mapParkingToVariables = (parkingArr, parentRef) => {
+const isSameParkingValue = (a, b) =>
+  JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
+
+helpers.mapParkingToVariables = (parkingArr, parentRef, originalParkingArr = []) => {
   return parkingArr.map(source => {
-    let parking = {
-      totalCapacity: Number(source.totalCapacity) || 0,
-      parentSiteRef: parentRef,
-      parkingVehicleTypes: source.parkingVehicleTypes,
-      validBetween: source.validBetween,
+    const original = source.id
+      ? (originalParkingArr || []).find(p => p && p.id === source.id)
+      : null;
+    const changed = (...keys) => !original || keys.some(key => !isSameParkingValue(source[key], original[key]));
+
+    let parking = original ? {} : {
       parkingProperties: [],
-      parkingAreas: [],
-      keyValues: source.keyValues,
-      covered: source.covered
+      parkingAreas: []
     };
+
+    if (changed('totalCapacity')) {
+      parking.totalCapacity = Number(source.totalCapacity) || 0;
+    }
+
+    if (!original || parentRef) {
+      parking.parentSiteRef = parentRef;
+    }
+
+    ['parkingVehicleTypes', 'validBetween', 'keyValues', 'covered'].forEach(key => {
+      if (changed(key)) {
+        parking[key] = source[key];
+      }
+    });
 
     if (source.id) {
       parking.id = source.id;
     }
 
-    if (source.parkingType) {
+    if (source.parkingType && changed('parkingType')) {
       if(PARKING_TYPE.BIKE_PARKING === source.parkingType){
         source.parkingType = null;
       }
       parking.parkingType = source.parkingType;
     }
 
-    if (source.typeOfParkingRef) {
+    if (source.typeOfParkingRef && changed('typeOfParkingRef')) {
       parking.typeOfParkingRef = source.typeOfParkingRef;
     }
 
-    if (source.parkingLayout) {
+    if (source.parkingLayout && changed('parkingLayout')) {
       parking.parkingLayout = source.parkingLayout;
     }
 
-    if (source.secure !== undefined) {
+    if (source.secure !== undefined && changed('secure')) {
       parking.secure = source.secure;
     }
 
-    if (source.parkingPaymentProcess) {
+    if (source.parkingPaymentProcess && changed('parkingPaymentProcess')) {
       parking.parkingPaymentProcess = source.parkingPaymentProcess;
     }
 
-    if (source.placeEquipments) {
+    if (source.placeEquipments && changed('placeEquipments')) {
       parking.placeEquipments = netexifyPlaceEquipment(source.placeEquipments);
+      if (original && original.placeEquipments) {
+        Object.keys(original.placeEquipments)
+          .filter(key => key !== 'id' && original.placeEquipments[key] && !source.placeEquipments[key])
+          .forEach(key => {
+            parking.placeEquipments[key] = [];
+          });
+      }
     }
 
-    if (source.rechargingAvailable !== undefined) {
+    if (source.rechargingAvailable !== undefined && changed('rechargingAvailable')) {
       parking.rechargingAvailable = source.rechargingAvailable;
     }
 
-    if (source.carpoolingAvailable !== undefined) {
+    if (source.carpoolingAvailable !== undefined && changed('carpoolingAvailable')) {
       parking.carpoolingAvailable = source.carpoolingAvailable;
     }
 
-    if (source.carsharingAvailable !== undefined) {
+    if (source.carsharingAvailable !== undefined && changed('carsharingAvailable')) {
       parking.carsharingAvailable = source.carsharingAvailable;
     }
 
-    if (source.numberOfSpaces || source.numberOfSpacesWithRechargePoint || source.numberOfSpacesForRegisteredDisabledUserType || source.numberOfCarsharingSpaces) {
-      parking.parkingProperties = [{
-        spaces: [
-          {
-            parkingUserType: 'allUsers',
-            numberOfSpaces: source.numberOfSpaces,
-            numberOfSpacesWithRechargePoint: source.numberOfSpacesWithRechargePoint,
-            numberOfCarsharingSpaces: source.numberOfCarsharingSpaces
-          },
-          {
-            parkingUserType: 'registeredDisabled',
-            numberOfSpaces: source.numberOfSpacesForRegisteredDisabledUserType
-          }
-        ]
-      }];
+    if (!original) {
+      if (source.numberOfSpaces || source.numberOfSpacesWithRechargePoint || source.numberOfSpacesForRegisteredDisabledUserType || source.numberOfCarsharingSpaces) {
+        parking.parkingProperties = [{
+          spaces: [
+            {
+              parkingUserType: 'allUsers',
+              numberOfSpaces: source.numberOfSpaces,
+              numberOfSpacesWithRechargePoint: source.numberOfSpacesWithRechargePoint,
+              numberOfCarsharingSpaces: source.numberOfCarsharingSpaces
+            },
+            {
+              parkingUserType: 'registeredDisabled',
+              numberOfSpaces: source.numberOfSpacesForRegisteredDisabledUserType
+            }
+          ]
+        }];
+      }
+    } else {
+      const spaces = [];
+      const allUsersSpace = {};
+      ['numberOfSpaces', 'numberOfSpacesWithRechargePoint', 'numberOfCarsharingSpaces'].forEach(key => {
+        if (changed(key)) {
+          allUsersSpace[key] = source[key] === undefined ? null : source[key];
+        }
+      });
+      if (Object.keys(allUsersSpace).length) {
+        spaces.push(Object.assign({ parkingUserType: 'allUsers' }, allUsersSpace));
+      }
+      if (changed('numberOfSpacesForRegisteredDisabledUserType')) {
+        spaces.push({
+          parkingUserType: 'registeredDisabled',
+          numberOfSpaces: source.numberOfSpacesForRegisteredDisabledUserType === undefined ? null : source.numberOfSpacesForRegisteredDisabledUserType
+        });
+      }
+      if (spaces.length) {
+        parking.parkingProperties = [{ spaces }];
+      }
     }
 
-    if (source.numberOfCarsharingSpaces) {
-      parking.parkingAreas.push({
+    const parkingAreas = [];
+    if (source.numberOfCarsharingSpaces && changed('numberOfCarsharingSpaces')) {
+      parkingAreas.push({
         id : source.id,
         specificParkingAreaUsage: 'autopartage',
         totalCapacity: source.numberOfCarsharingSpaces
       });
     }
-    if (source.numberOfCarpoolingSpaces) {
-      parking.parkingAreas.push({
+    if (source.numberOfCarpoolingSpaces && changed('numberOfCarpoolingSpaces')) {
+      parkingAreas.push({
         id : source.id,
         specificParkingAreaUsage: 'covoiturage',
         totalCapacity: source.numberOfCarpoolingSpaces
       });
     }
-    if (source.numberOfSpacesForRegisteredDisabledUserType) {
-      parking.parkingAreas.push({
+    if (source.numberOfSpacesForRegisteredDisabledUserType && changed('numberOfSpacesForRegisteredDisabledUserType')) {
+      parkingAreas.push({
         id : source.id,
         specificParkingAreaUsage: 'handicap',
         totalCapacity: source.numberOfSpacesForRegisteredDisabledUserType
       });
     }
+    if (parkingAreas.length) {
+      parking.parkingAreas = parkingAreas;
+    }
 
-    parking.name = {
-      value: source.name,
-      lang: 'fr'
-    };
+    if (changed('name')) {
+      parking.name = {
+        value: source.name,
+        lang: 'fr'
+      };
+    }
 
-    if(source.description != null){
+    if(source.description != null && changed('description')){
       parking.description = {
         value: source.description,
         lang: 'fr'
       }
     }
 
-    if (source.location) {
+    if (source.location && changed('location')) {
       let coordinates = source.location
         .map(c => {
           if (!isFloat(c)) {
@@ -393,7 +444,7 @@ helpers.mapParkingToVariables = (parkingArr, parentRef) => {
         type: 'Point',
         coordinates: [coordinates]
       };
-    } else {
+    } else if (!original) {
       parking.geometry = null;
     }
     helpers.removeTypeNameRecursively(parking);
