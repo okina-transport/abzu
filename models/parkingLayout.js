@@ -19,7 +19,8 @@ const parkingLayout = Object.freeze({
   UNDERGROUND: 'underground',
   ROADSIDE: 'roadside',
   UNDEFINED: 'undefined',
-  CYCLE_HIRE: 'cycleHire'
+  CYCLE_HIRE: 'cycleHire',
+  OTHER: 'other'
 
 });
 

@@ -550,12 +550,13 @@ export const deleteParking = (client, id) =>
         fetchPolicy: 'network-only'
     });
 
-export const saveParking = (client, parking) => {
+export const saveParking = (client, parking, originalParking) => {
     const parkings = [];
     parkings.push(parking);
     const variables = mapToMutationVariables.mapParkingToVariables(
         parkings,
-        null
+        null,
+        originalParking ? [originalParking] : []
     );
 
     return new Promise((resolve, reject) => {

@@ -65,6 +65,11 @@ const parkingTypes = {
             name: 'cycleRental : Parking de location de vélo/trotinettes/etc.',
             value: 'cycleRental',
             parkingVehiculeType: 'pedalCycle'
+        },
+        {
+            name: 'other : Autre type de parking',
+            value: 'other',
+            parkingVehiculeType: 'car'
         }
     ]
 };

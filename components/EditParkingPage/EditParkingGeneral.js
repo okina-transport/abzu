@@ -112,11 +112,11 @@ class EditParkingGeneral extends React.Component {
   }
 
   handleSaveAllEntities(userInput) {
-    const {parking, client} = this.props;
+    const {parking, originalParking, client} = this.props;
 
     let id = null;
 
-    saveParking(client, parking, userInput)
+    saveParking(client, parking, originalParking)
         .then(resultId => {
           id = resultId;
           this.handleSaveSuccess(id);
@@ -180,11 +180,12 @@ class EditParkingGeneral extends React.Component {
     const parkingName = originalParking
         ? originalParking.name
         : parking.name;
-    return parking && parking.id
-        ? `${parkingName}, ${parking.parentTopographicPlace} (${
-            parking.id
-        })`
-        : formatMessage({id: 'new_parking_title'});
+    if (!parking || !parking.id) {
+      return formatMessage({id: 'new_parking_title'});
+    }
+    return parking.parentTopographicPlace
+        ? `${parkingName}, ${parking.parentTopographicPlace} (${parking.id})`
+        : `${parkingName} (${parking.id})`;
   };
 
   severalDataProducers() {
