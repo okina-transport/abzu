@@ -3,6 +3,7 @@ import {withApollo} from "react-apollo";
 import {connect} from "react-redux";
 import {injectIntl} from "react-intl";
 import React, {Component} from 'react';
+import {formatNetexTemplateError} from '../../utils/netexTemplateError';
 
 const ERROR_TYPE_MESSAGE_IDS = {
     "TEMPLATE": "import_error_type_template",
@@ -98,6 +99,15 @@ class ImportPOIStats extends Component{
         const message = formatMessage({id: ERROR_TYPE_MESSAGE_IDS[err.code] || 'import_error_type_unexpected'}, err.params);
         if (err.code !== 'TEMPLATE') {
             return message;
+        }
+        const netexDetail = formatNetexTemplateError(err.params, formatMessage);
+        if (netexDetail) {
+            return (
+                <React.Fragment>
+                    <div>{message}</div>
+                    <div>{netexDetail}</div>
+                </React.Fragment>
+            );
         }
         const { unExpectedColumns, missingColumns, orderIssue, line, column, detail } = err.params || {};
         const hasDetails = unExpectedColumns || missingColumns || orderIssue === 'true' || line || detail;
