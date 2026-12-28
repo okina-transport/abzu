@@ -93,13 +93,13 @@ class ImportParkingStats extends Component {
      * The message without entity uses the id suffixed by "_no_entity".
      */
     formatGbfsFieldError(messageId, params, formatMessage) {
-        const {file, entity, entityId, position, field} = params;
+        const {file, entity, entityId, position, field, value} = params;
         if (!entity) {
-            return formatMessage({id: messageId + '_no_entity'}, {file, field});
+            return formatMessage({id: messageId + '_no_entity'}, {file, field, value});
         }
         const entityLabel = formatMessage({id: 'gbfs_entity_' + entity});
         const entityRef = entityId || formatMessage({id: 'gbfs_entity_position'}, {position});
-        return formatMessage({id: messageId}, {file, entityLabel, entityRef, field});
+        return formatMessage({id: messageId}, {file, entityLabel, entityRef, field, value});
     }
 
     formatError(err, formatMessage) {
@@ -183,6 +183,10 @@ class ImportParkingStats extends Component {
                 return formatMessage({id: 'import_warning_gbfs_station_missing_capacity'}, {entityRef});
             }
             return this.formatGbfsFieldError('import_warning_gbfs_missing_optional_field', err.params, formatMessage);
+        }
+        if (err.code === 'INVALID_OPTIONAL_FIELD' && err.params) {
+            err.params.value = err.params.value == null ? "" : err.params.value;
+            return this.formatGbfsFieldError('import_warning_gbfs_invalid_optional_field', err.params, formatMessage);
         }
         if (err.code === 'UNKNOWN_VEHICLE_TYPE' && err.params) {
             return formatMessage({id: "import_error_unknown_vehicle_type"}, err.params);

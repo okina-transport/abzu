@@ -244,6 +244,8 @@
   "import_warning_gbfs_station_missing_capacity": "Station {entityRef} — capacité non renseignée",
   "import_warning_gbfs_missing_optional_field": "{file} — {entityLabel} {entityRef} : champ {field} non renseigné",
   "import_warning_gbfs_missing_optional_field_no_entity": "{file} — champ {field} non renseigné",
+  "import_warning_gbfs_invalid_optional_field": "{file} — {entityLabel} {entityRef} : champ {field} invalide \"{value}\"",
+  "import_warning_gbfs_invalid_optional_field_no_entity": "{file} — champ {field} invalide {value}",
   "import_warning_gbfs_station_address_truncated": "Station {entityRef} — adresse tronquée à {maxLength, number} caractères (reçu : {originalLength, number})",
   "import_error_gbfs_station_field_too_long": "Station {entityRef} — {field} trop long : {length, number} caractères (max {maxLength, number})",
   "import_error_gbfs_field_too_long_no_entity": "{file} — {field} trop long : {length, number} caractères (max {maxLength, number})",
@@ -280,7 +282,7 @@
   "import_error_type_not_gbfs_file": "L'URL ne pointe pas vers un fichier gbfs.json",
   "import_error_type_unsupported_gbfs_version": "Version GBFS {version} non supportée (versions acceptées : {supportedVersions})",
   "import_error_type_missing_required_gbfs_feed": "Flux obligatoire absent : {feed}",
-  "import_warning_missing_optional_gbfs_feed": "Flux absent {feed}",
+  "import_warning_missing_optional_gbfs_feed": "flux facultatif absent : {feed}",
   "import_error_field_too_long": "Valeur trop longue : {field} dans l'entité {entity} « {entityId} », ligne {line} ({length} caractères pour {maxLength} maximum)",
   "import_error_field_too_long_no_line": "Valeur trop longue : {field} dans l'entité {entity} « {entityId} » ({length} caractères pour {maxLength} maximum)",
   "import_error_type_no_data_rows_parking": "Aucun parking dans le fichier",
@@ -628,5 +630,5 @@
   "you_are_creating_group": "Nouveau groupe de points d'arrêt",
   "you_are_using_temporary_coordinates": "Vous utilisez des coordonnées temporaires. L'emplacement ne sera pas sauvegardé.",
   "gbfs_version_label": "GBFS version {version}",
-  "gbfs_control_version_label": "controlé selon les règles GBFS 2.3 (flux déclaré en {version})"
+  "gbfs_control_version_label": "contrôlé selon les règles GBFS 2.3 (flux déclaré en {version})"
 }
